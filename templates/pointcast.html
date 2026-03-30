@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PointCast // News Wire</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pointcast.css') }}">
+</head>
+<body>
+    <header id="header">
+        <div class="logo">PointCast <span class="logo-sub">News Wire</span></div>
+        <nav id="channel-tabs">
+            <button class="channel-tab active" data-site="">All Channels</button>
+            {% for site in sites %}
+            {% if site.enabled %}
+            <button class="channel-tab" data-site="{{ site.id }}">{{ site.name }}</button>
+            {% endif %}
+            {% endfor %}
+        </nav>
+        <div class="header-controls">
+            <button id="btn-fullscreen" title="Fullscreen (F)">&#x26F6;</button>
+            <button id="btn-pause" title="Pause (Space)">&#x23F8;</button>
+            <a href="/" title="Newspaper view">&#x1F4F0;</a>
+        </div>
+    </header>
+
+    <main id="stage">
+        <div id="card-container">
+            <div class="loading-msg">Connecting to News Wire...</div>
+        </div>
+        <aside id="sidebar">
+            <h3>Headlines</h3>
+            <ul id="headline-list"></ul>
+        </aside>
+    </main>
+
+    <footer id="ticker-bar">
+        <div id="ticker-track"></div>
+    </footer>
+
+    <div id="stats-overlay">Loading...</div>
+
+    <script src="{{ url_for('static', filename='pointcast.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cfp",
+    "name": "Citizen Free Press",
+    "url": "https://citizenfreepress.com/",
+    "enabled": true,
+    "scrape_interval_minutes": 10,
+    "link_filter": "external",
+    "skip_domains": ["citizenfreepress.com", "www.citizenfreepress.com"]
+  },
+  {
+    "id": "drudge",
+    "name": "Drudge Report",
+    "url": "https://drudgereport.com/",
+    "enabled": true,
+    "scrape_interval_minutes": 10,
+    "link_filter": "external",
+    "skip_domains": ["drudgereport.com", "www.drudgereport.com"]
+  },
+  {
+    "id": "liberty",
+    "name": "The Liberty Daily",
+    "url": "https://thelibertydaily.com/",
+    "enabled": true,
+    "scrape_interval_minutes": 15,
+    "link_filter": "external",
+    "skip_domains": ["thelibertydaily.com", "www.thelibertydaily.com"]
+  },
+  {
+    "id": "whatfinger",
+    "name": "Whatfinger News",
+    "url": "https://whatfinger.com/",
+    "enabled": true,
+    "scrape_interval_minutes": 15,
+    "link_filter": "external",
+    "skip_domains": ["whatfinger.com", "www.whatfinger.com"]
+  },
+  {
+    "id": "discern",
+    "name": "Discern Report",
+    "url": "https://discernreport.com/",
+    "enabled": true,
+    "scrape_interval_minutes": 15,
+    "link_filter": "external",
+    "skip_domains": ["discernreport.com", "www.discernreport.com"]
+  },
+  {
+    "id": "bongino",
+    "name": "Bongino Report",
+    "url": "https://bonginoreport.com/",
+    "enabled": true,
+    "scrape_interval_minutes": 15,
+    "link_filter": "external",
+    "skip_domains": ["bonginoreport.com", "www.bonginoreport.com"]
+  },
+  {
+    "id": "rcm",
+    "name": "RealClear Markets",
+    "url": "https://www.realclearmarkets.com/",
+    "enabled": true,
+    "scrape_interval_minutes": 20,
+    "link_filter": "external",
+    "skip_domains": ["realclearmarkets.com", "www.realclearmarkets.com"]
+  }
+]

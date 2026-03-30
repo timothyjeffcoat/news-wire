@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+news.db
+.env
+venv/
+*.egg-info/
+.claude/

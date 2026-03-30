@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="300">
+    <title>News Wire</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>News Wire</h1>
+        <div class="header-actions">
+            <a href="{{ url_for('pointcast') }}">PointCast</a>
+            <a href="{{ url_for('refresh') }}">Refresh Now</a>
+            <a href="{{ url_for('status') }}">Status</a>
+        </div>
+    </div>
+
+    <div class="site-tabs">
+        <a href="{{ url_for('index') }}" class="site-tab {% if not current_site %}active{% endif %}">All Sites</a>
+        {% for site in sites %}
+        {% if site.enabled %}
+        <a href="{{ url_for('index', site=site.id) }}" class="site-tab {% if current_site == site.id %}active{% endif %}">{{ site.name }}</a>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <div class="stats-bar">
+        <span>Articles: {{ stats.articles or 0 }}</span>
+        <span>Summarized: {{ stats.summarized or 0 }}</span>
+        <span>Pending: {{ stats.pending or 0 }}</span>
+        <span>Failed: {{ stats.failed or 0 }}</span>
+        <span>Blocked: {{ stats.skipped or 0 }}</span>
+        <span>Social: {{ stats.social or 0 }}</span>
+    </div>
+
+    <div class="container">
+        <div class="articles">
+            {% for a in articles %}
+            <div class="article-card">
+                <div class="article-title">
+                    <a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a>
+                </div>
+                <div class="article-meta">
+                    <span class="domain-badge">{{ a.domain }}</span>
+                    <span class="site-badge">{{ a.site_id }}</span>
+                    <span>{{ a.first_seen }}</span>
+                    {% if a.summary_strategy %}
+                    <span class="strategy-badge">{{ a.summary_strategy }}</span>
+                    {% endif %}
+                </div>
+                {% if a.summary %}
+                <div class="article-summary">{{ a.summary }}</div>
+                {% elif a.fetch_status == 'pending' %}
+                <div class="article-summary pending">Summary pending...</div>
+                {% elif a.fetch_status == 'skipped' %}
+                <div class="article-summary unavailable">Source does not allow automated access</div>
+                {% else %}
+                <div class="article-summary unavailable">Summary unavailable</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            {% if not articles %}
+            <div class="article-card">
+                <div class="article-summary pending">
+                    Waiting for first scrape cycle to complete. Articles will appear here shortly.
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="sidebar">
+            <h2>Social Posts</h2>
+            {% for s in social %}
+            <div class="social-item">
+                <span class="social-platform">{{ s.domain }} &middot; {{ s.site_id }} &middot; {{ s.first_seen }}</span>
+                <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>
+            </div>
+            {% endfor %}
+
+            {% if not social %}
+            <div class="social-item">
+                <span style="color: #999; font-style: italic;">Loading...</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
